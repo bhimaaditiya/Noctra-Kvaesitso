@@ -4,6 +4,12 @@ import androidx.activity.compose.BackHandler
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Text
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
@@ -193,6 +199,21 @@ fun SearchColumn(
                 contentPadding = paddingValues,
                 reverseLayout = reverse,
             ) {
+                if (isSearchEmpty && !reverse) {
+                    item(key = "noctra_drawer_header") {
+                        Row(
+                            modifier = Modifier.fillMaxWidth()
+                                .padding(horizontal = 8.dp, vertical = 12.dp)
+                                .background(Color(0xFF10172D), RoundedCornerShape(16.dp))
+                                .padding(horizontal = 16.dp, vertical = 14.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Text("NOCTRA", color = Color(0xFF9DBBFF), style = MaterialTheme.typography.titleLarge)
+                            Spacer(Modifier.width(12.dp))
+                            Text("APP DRAWER", color = Color.White, style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
                 if (!hideFavs && favoritesEnabled) {
                     SearchFavorites(
                         favorites = favorites,
