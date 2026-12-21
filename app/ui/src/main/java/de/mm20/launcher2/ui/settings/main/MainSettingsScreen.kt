@@ -34,8 +34,8 @@ fun MainSettingsScreen() {
             PreferenceCategory {
                 Preference(
                     icon = R.drawable.palette_24px,
-                    title = stringResource(id = R.string.preference_screen_appearance),
-                    summary = stringResource(id = R.string.preference_screen_appearance_summary),
+                    title = "NOCTRA Kustom Studio",
+                    summary = "Racik warna, tipografi, bentuk, transparansi, dan preset visual NOCTRA.",
                     onClick = {
                         backStack.add(AppearanceSettingsRoute)
                     }
