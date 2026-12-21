@@ -7,6 +7,13 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.graphics.Color
 import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -105,6 +112,24 @@ internal object ClockAndWidgetsHomeComponent : ScaffoldComponent() {
                 if (fillHeight == true && scrollState.value == 0) insets.calculateBottomPadding()
                 else 0.dp
             )
+
+            if (!editMode) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Box(Modifier.width(5.dp).height(36.dp).background(Color(0xFFE53950), RoundedCornerShape(3.dp)))
+                    Spacer(Modifier.width(12.dp))
+                    Column {
+                        Text("NOCTRA", style = MaterialTheme.typography.headlineMedium,
+                            color = Color.White)
+                        Text("LAUNCHER / HOME", style = MaterialTheme.typography.labelSmall,
+                            color = Color(0xFF9DBBFF))
+                    }
+                }
+            }
 
             ClockWidget(
                 modifier = Modifier
