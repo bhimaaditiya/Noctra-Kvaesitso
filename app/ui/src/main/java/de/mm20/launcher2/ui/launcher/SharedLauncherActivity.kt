@@ -273,6 +273,10 @@ abstract class SharedLauncherActivity(
                                         reverse = reverseSearchResults,
                                         openKeyboard = searchBarAutofocus,
                                     )
+                                    val appDrawerComponent = SearchComponent(
+                                        reverse = reverseSearchResults,
+                                        openKeyboard = false,
+                                    )
 
                                     fun getScaffoldGesture(
                                         action: GestureAction?,
@@ -280,6 +284,11 @@ abstract class SharedLauncherActivity(
                                         gesture: Gesture
                                     ): ScaffoldGesture? {
                                         return when (action) {
+                                            is GestureAction.AppDrawer -> ScaffoldGesture(
+                                                component = appDrawerComponent,
+                                                animation = if (gesture == Gesture.SwipeDown) ScaffoldAnimation.Rubberband else ScaffoldAnimation.Push,
+                                            )
+
                                             is GestureAction.Search -> ScaffoldGesture(
                                                 component = searchComponent,
                                                 animation = when (gesture) {
