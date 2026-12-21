@@ -1,8 +1,8 @@
-# Kvaesitso
+# NOCTRA
 
 <img src="https://raw.githubusercontent.com/MM2-0/Kvaesitso/main/assets/icons/ic_launcher.png" width="128">
 
-Kvaesitso is a search focused, free and open source launcher for Android.
+NOCTRA is a customized Android launcher based on Kvaesitso, a search-focused, free and open-source launcher for Android.
 
 [Website and documentation](https://kvaesitso.mm20.de)
 
@@ -74,6 +74,10 @@ see [how to translate the project.](https://kvaesitso.mm20.de/docs/contributor-g
 
 - [@EliotAku](https://github.com/EliotAku) for the app icon
 - All [translators and code contributors](https://github.com/MM2-0/Kvaesitso/graphs/contributors)
+
+## Upstream project and attribution
+
+NOCTRA is based on [Kvaesitso](https://github.com/MM2-0/Kvaesitso) by MM2-0 and its contributors. The upstream project is licensed under GNU GPL v3 or later. This fork retains the upstream license and notices; modifications are distributed under the same license.
 
 ## License
 
