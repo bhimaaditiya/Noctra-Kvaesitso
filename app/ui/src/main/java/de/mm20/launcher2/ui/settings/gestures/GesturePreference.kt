@@ -146,6 +146,17 @@ internal fun GesturePreference(
                         PreferenceCategory(
                             title = stringResource(R.string.gesture_action_category_launcher)
                         ) {
+                            if (options.contains(GestureAction.AppDrawer::class)) {
+                                GestureItem(
+                                    title = stringResource(R.string.gesture_action_app_drawer),
+                                    icon = R.drawable.apps_24px,
+                                    selected = value is GestureAction.AppDrawer,
+                                    onClick = {
+                                        onValueChanged(GestureAction.AppDrawer, null)
+                                        showSheet = false
+                                    }
+                                )
+                            }
                             if (options.contains(GestureAction.Search::class)) {
                                 GestureItem(
                                     title = stringResource(R.string.gesture_action_open_search),
@@ -411,6 +422,7 @@ private fun getActionLabel(
         GestureAction.Recents -> resources.getString(R.string.gesture_action_recents)
         GestureAction.ScreenLock -> resources.getString(R.string.gesture_action_lock_screen)
         GestureAction.Search -> resources.getString(R.string.gesture_action_open_search)
+        GestureAction.AppDrawer -> resources.getString(R.string.gesture_action_app_drawer)
         GestureAction.LauncherSettings -> resources.getString(R.string.settings)
         is GestureAction.Widgets -> {
             when (action.target) {
