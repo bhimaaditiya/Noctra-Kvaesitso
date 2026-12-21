@@ -83,12 +83,12 @@ fun AboutSettingsScreen() {
             PreferenceCategory(title = stringResource(id = R.string.preference_category_donate)) {
                 Preference(
                     icon = R.drawable.favorite_24px,
-                    title = "GitHub Sponsors",
-                    summary = "github.com/sponsors/MM2-0",
+                    title = "NOCTRA on GitHub",
+                    summary = "github.com/bhimaaditiya/Noctra-Kvaesitso",
                     onClick = {
 
                         context.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                            data = "https://github.com/sponsors/MM2-0".toUri()
+                            data = "https://github.com/bhimaaditiya/Noctra-Kvaesitso".toUri()
                         })
                     }
                 )
@@ -99,7 +99,17 @@ fun AboutSettingsScreen() {
                 Preference(
                     icon = R.drawable.github,
                     title = "GitHub",
-                    summary = "github.com/MM2-0/Kvaesitso",
+                    summary = "github.com/bhimaaditiya/Noctra-Kvaesitso",
+                    onClick = {
+                        context.startActivity(Intent(Intent.ACTION_VIEW).apply {
+                            data = "https://github.com/bhimaaditiya/Noctra-Kvaesitso".toUri()
+                        })
+                    }
+                )
+                Preference(
+                    icon = R.drawable.telegram,
+                    title = "Upstream project",
+                    summary = "Kvaesitso — original open-source launcher",
                     onClick = {
                         context.startActivity(Intent(Intent.ACTION_VIEW).apply {
                             data = "https://github.com/MM2-0/Kvaesitso".toUri()
@@ -107,23 +117,13 @@ fun AboutSettingsScreen() {
                     }
                 )
                 Preference(
-                    icon = R.drawable.telegram,
-                    title = stringResource(id = R.string.preference_about_telegram),
-                    summary = "t.me/Kvaesitso",
-                    onClick = {
-                        context.startActivity(Intent(Intent.ACTION_VIEW).apply {
-                            data = "https://t.me/Kvaesitso".toUri()
-                        })
-                    }
-                )
-                Preference(
                     icon = R.drawable.fdroid,
-                    title = stringResource(id = R.string.preference_about_fdroid),
-                    summary = "fdroid.mm20.de",
+                    title = "NOCTRA source & releases",
+                    summary = "Source code, builds, and project updates",
                     onClick = {
                         context.startActivity(Intent(Intent.ACTION_VIEW).apply {
                             data =
-                                "https://fdroid.mm20.de".toUri()
+                                "https://github.com/bhimaaditiya/Noctra-Kvaesitso".toUri()
                         })
                     }
                 )
