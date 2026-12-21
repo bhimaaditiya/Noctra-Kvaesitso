@@ -151,7 +151,7 @@ data class LauncherSettingsData internal constructor(
     val widgetsEditButton: Boolean = true,
     val widgetScreenCount: Int = 1,
 
-    val gesturesSwipeDown: GestureAction = GestureAction.Search,
+    val gesturesSwipeDown: GestureAction = GestureAction.AppDrawer,
     val gesturesSwipeLeft: GestureAction = GestureAction.NoAction,
     val gesturesSwipeRight: GestureAction = GestureAction.NoAction,
     val gesturesSwipeUp: GestureAction = GestureAction.Widgets(),
@@ -397,6 +397,10 @@ sealed interface GestureAction {
     @Serializable
     @SerialName("search")
     data object Search : GestureAction
+
+    @Serializable
+    @SerialName("app_drawer")
+    data object AppDrawer : GestureAction
 
     @Serializable
     @SerialName("widgets")
