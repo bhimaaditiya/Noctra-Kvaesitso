@@ -32,6 +32,9 @@ class ColorsRepository(
         if (id == DefaultThemeId) return flowOf(default)
         if (id == HighContrastThemeId) return flowOf(highContrast)
         if (id == BlackAndWhiteThemeId) return flowOf(blackAndWhite)
+        if (id == EclipseThemeId) return flowOf(EclipseColors)
+        if (id == RebellionThemeId) return flowOf(RebellionColors)
+        if (id == DualityThemeId) return flowOf(DualityColors)
         return database.themeDao().getColors(id).map { it?.let { Colors(it) } }
             .flowOn(Dispatchers.Default)
     }
@@ -65,6 +68,9 @@ class ColorsRepository(
             default,
             highContrast,
             blackAndWhite,
+            EclipseColors,
+            RebellionColors,
+            DualityColors,
         )
     }
 
